@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Certificates</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0a0f29; /* Navy blue */
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Canvas background with connecting lines */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: #0a0f29;
+    }
+
+    header {
+      margin-top: 50px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      color: #58e3eb;
+      text-shadow: 0 0 10px #00bfff, 0 0 20px #00ffff, 0 0 40px #00bfff;
+      animation: glow-header 2s ease-in-out infinite alternate;
+      
+    }
+
+    @keyframes glow-header {
+      from { text-shadow: 0 0 10px #00bfff, 0 0 20px #00ffff; }
+      to   { text-shadow: 0 0 20px #00ffff, 0 0 40px #00bfff; }
+    }
+
+    /* Back button */
+    .back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 10px 18px;
+  background: #00bfff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  text-shadow: 0 0 8px #00ffff;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  animation: button-glow 2s ease-in-out infinite alternate;
+  z-index: 1000; /* stays above everything */
+}
+
+.back-btn:hover {
+  background: #0099cc;
+  box-shadow: 0 0 20px #00ffff;
+}
+/* Navigation buttons */
+.nav-btn {
+  position: fixed;
+  top: 20px;
+  padding: 10px 18px;
+  background: #00bfff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  text-shadow: 0 0 8px #00ffff;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  animation: button-glow 2s ease-in-out infinite alternate;
+  z-index: 1000;
+}
+
+.nav-btn:hover {
+  background: #0099cc;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+.nav-btn.left {
+  left: 20px;
+}
+
+.nav-btn.right {
+  right: 20px;
+}
+
+
+    @keyframes button-glow {
+      from { box-shadow: 0 0 10px #00ffff; }
+      to   { box-shadow: 0 0 25px #00bfff; }
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      text-align: center;
+      max-width: 1200px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: card-glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes card-glow {
+      from { box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); }
+      to   { box-shadow: 0 0 35px rgba(0, 255, 255, 0.8); }
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 40px rgba(0, 255, 255, 1);
+    }
+
+    .card h2 {
+      margin-bottom: 20px;
+      color: #e9f0f2;
+      font-size: 1.5em;
+      text-shadow: 0 0 10px #00bfff, 0 0 20px #00ffff;
+      animation: glow-header 2s ease-in-out infinite alternate;
+    }
+
+    .card img {
+      width: 100%;
+      max-width: 450px; /* Bigger images */
+      height: auto;
+      border-radius: 12px;
+      border: 3px solid cyan;
+    }
+
+    .card p {
+      margin-top: 15px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      color: #d9faff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <h1>My Certificates</h1>
+  </header>
+
+  <!-- Back button -->
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+  <a href="experience.html" class="nav-btn right">Go to Experience ➡</a>
+
+  <div class="gallery">
+    <div class="card">
+      <h2>Computer System Servicing (CSS)</h2>
+      <img src="gg.png" alt="Certificate 1">
+      <p>
+        Awarded as a certified passer of Computer System Servicing, 
+        demonstrating skills in troubleshooting, maintaining, and configuring computer hardware 
+        and software systems. This certification validates my technical competency in ensuring 
+        reliable and efficient IT system performance.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Software Developer Certificate</h2>
+      <img src="gg.png" alt="Certificate 2">
+      <p>
+        Certified Software Developer specializing in backend technologies such as 
+        Python and PHP, with expertise in PostgreSQL database management. This certificate 
+        affirms my ability to build scalable backend systems and ensure secure data handling.
+      </p>
+    </div>
+  </div>
+
+  <!-- Particle background with connecting lines -->
+  <script>
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray = [];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = (Math.random() - 0.5) * 1.5;
+        this.speedY = (Math.random() - 0.5) * 1.5;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = "#00ffff";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      particlesArray = [];
+      for (let i = 0; i < 120; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function connect() {
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a; b < particlesArray.length; b++) {
+          let dx = particlesArray[a].x - particlesArray[b].x;
+          let dy = particlesArray[a].y - particlesArray[b].y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 130) {
+            ctx.strokeStyle = "rgba(0,255,255," + (1 - distance / 130) + ")";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+      connect();
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      init();
+    });
+  </script>
+</body>
+</html>

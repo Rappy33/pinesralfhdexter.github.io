@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #0a0f2c;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Canvas background */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: url("cb85b045-1eff-414c-9f93-6de235fcb449.png") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(32, 4, 79, 0.8);
+    }
+
+    header h1 {
+      color: #58e3eb;
+      margin: 0;
+      font-size: 24px;
+      animation: neon-glow 2s ease-in-out infinite alternate;
+    }
+
+    nav a {
+      margin-left: 25px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      animation: neon-glow 2s ease-in-out infinite alternate;
+    }
+
+    nav a:hover {
+      color: #00bfff;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px;
+      background: rgba(16, 9, 46, 0.75);
+      margin: 40px;
+      border-radius: 12px;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #00bfff; }
+      to   { box-shadow: 0 0 30px #00bfff; }
+    }
+
+    .hero-text {
+      max-width: 50%;
+    }
+
+    .hero-text h2 {
+      font-size: 20px;
+      margin: 0 0 10px;
+      color: #ebf1f1;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      margin: 10px 0;
+      color: #5acdf1;
+      animation: neon-glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes neon-glow {
+      from { text-shadow: 0 0 5px #00bfff, 0 0 10px #00bfff, 0 0 20px #00ffff; }
+      to   { text-shadow: 0 0 20px #00ffff, 0 0 40px #00bfff, 0 0 60px #0099ff; }
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      margin: 15px 0;
+      color: #dce2eb;
+    }
+
+    .hero-text a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 25px;
+      background: #00bfff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .hero-text a:hover {
+      background: #cbd4d8;
+      color: #000;
+    }
+
+    .hero img {
+      width: 250px;
+      height: 250px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 3px solid #00bfff;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    section {
+      margin: 40px;
+      padding: 20px;
+      background: rgba(11, 3, 26, 0.75);
+      border-radius: 12px;
+    }
+
+    section h2 {
+      color: #6fabd9;
+      margin-bottom: 15px;
+      animation: neon-glow 3s ease-in-out infinite alternate;
+    }
+
+    section h3, section li, p {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <h1>Ralfh Dexter Pines</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="certificate.html">Certificates</a>
+      <a href="experience.html">Experience</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Backend Developer</h1>
+      <p></p><h3> I specialize in building scalable web applications with Python, PHP, and PostgreSQL. Passionate about solving real-world problems with clean and efficient code.</h3></p>
+    </div>
+    <img src="unnamed.png" alt="My Photo">
+  </div>
+
+  <section>
+    <h2>About Me</h2>
+    <h3>Graduated with a Bachelor’s Degree in Information Technology (2023). Recognized as a Software Developer at Nexen Innovation Technologies Inc., where I gained hands-on experience in backend development and database management. Skilled in building and maintaining scalable applications, developing RESTful APIs, and designing efficient database schemas using PostgreSQL. Proficient in Python and PHP for creating secure and optimized solutions that support both technical and business requirements.</h3>
+  </section>
+
+ <section>
+  <h2>Skills</h2>
+
+  <h3>Software Development</h3>
+  <ul>
+    <h3><li style="margin-bottom: 10px;">🐍 Python Programming Language – Backend development, automation, API integration</li></h3>
+    <h3><li style="margin-bottom: 10px;">🖥 PHP Programming Language – Web application development (Laravel & Native PHP)</li></h3>
+    <h3><li style="margin-bottom: 10px;">🐘 PostgreSQL sql Database management – Database design, query optimization, indexing</li></h3>
+    <h3><li style="margin-bottom: 10px;">🌐 Web Development – RESTful APIs, server-side logic integration</li></h3>
+  </ul>
+
+  <h3>Virtual Assistant</h3>
+  <ul>
+    <h3><li style="margin-bottom: 10px;">🛠 Productivity & Organization – Google Workspace, Microsoft Office, Notion, Trello, Asana</li></h3>
+    <h3><li style="margin-bottom: 10px;">💬 Communication – Slack, Microsoft Teams, Zoom, Gmail</li></h3>
+    <h3><li style="margin-bottom: 10px;">📊 Management & Support – Data entry, scheduling, email management, Excel reporting</li></h3>
+    <h3><li style="margin-bottom: 10px;">🌐 Technical Edge – Automation of repetitive tasks, integration of VA tools with backend systems</li></h3>
+  </ul>
+</section>
+
+
+
+  <section id="contact">
+  <h2>Contact</h2>
+
+  <p>
+    <strong>Email:</strong> pinesralfhdexter33@gmail.com
+  </p>
+
+  <p>
+    <strong>Phone:</strong> +63 9638113929
+  </p>
+
+  <p>
+    <strong>Facebook:</strong> 
+    <a href="https://www.facebook.com/profile.php?id=100091843890293" target="_blank" rel="noopener noreferrer">
+      Ralfh Dexter Pines
+    </a>
+  </p>
+</section>
+
+
+
+  </section>
+
+  <!-- Particle Background Script with connecting lines -->
+  <script>
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray = [];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = (Math.random() - 0.5) * 1;
+        this.speedY = (Math.random() - 0.5) * 1;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = "#00bfff";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      particlesArray = [];
+      for (let i = 0; i < 120; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function connect() {
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a; b < particlesArray.length; b++) {
+          let dx = particlesArray[a].x - particlesArray[b].x;
+          let dy = particlesArray[a].y - particlesArray[b].y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 120) {
+            ctx.strokeStyle = "rgba(0,191,255," + (1 - distance / 120) + ")";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+      connect();
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      init();
+    });
+  </script>
+
+</body>
+</html>
